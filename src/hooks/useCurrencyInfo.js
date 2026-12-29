@@ -7,7 +7,7 @@ function useCurrencyInfo(currency){
     .then ((res)=> setdata(res[currency]))
     
 
-    },currency)
+    },[currency])
     console.log(data);
     return data
     

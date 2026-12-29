@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import useCurrencyInfo from './hooks/useCurrencyInfo'
+import InputBox from './components/InputBox'
 
 function App() {
-  const [amount,setAmount]=useState(0)
+  const [amount,setAmount]=useState("")
   const [from,setFrom]=useState("usd")
   const [to,setTo]=useState("pkr")
   const [convertedAmount,setConvertedAmount]=useState(0)
@@ -21,7 +22,7 @@ function App() {
         <div
             className="w-full h-screen flex flex-wrap justify-center items-center bg-cover bg-no-repeat"
             style={{
-                backgroundImage: `url('${BackgroundImage}')`,
+            backgroundImage: `url('https://media.istockphoto.com/id/2163573192/photo/abstract-stock-market-ticker-with-prices-percentage-changes.jpg?s=1024x1024&w=is&k=20&c=BfmlITdnHr0Av3xuLabxHPfaEy0RJj1JKp5OBEgLzME=')`,
             }}
         >
             <div className="w-full">
@@ -38,6 +39,9 @@ function App() {
                                 label="From"
                                 amount={amount}
                                 onAmountchange={(amount)=>(setAmount(amount))}
+                                selectCurrency={from}
+                               
+                                currencyOption={option}
                                 onCurrencyChange={(currency) => setFrom(currency)}
                                 
 
@@ -57,10 +61,11 @@ function App() {
                             <InputBox
                                 label="To"
                                 amount={convertedAmount}
-                                onAmountchange={(currency)=>(setConvertedAmount(currency))}
+                                onAmountchange={(amount)=>(setConvertedAmount(amount))}
                                 amountDisabled
+                                currencyOption={option}
                                 onCurrencyChange={(currency) => setTo(currency)}
-
+                                selectCurrency={to}
                                 
 
 
@@ -68,7 +73,7 @@ function App() {
                             />
                         </div>
                         <button type="submit" className="w-full bg-blue-600 text-white px-4 py-3 rounded-lg">
-                            Convert 
+                            Convert {from} to {to}
                         </button>
                     </form>
                 </div>
